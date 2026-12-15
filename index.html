@@ -8,72 +8,80 @@
 *{box-sizing:border-box}
 body{margin:0;color:#14294a;font:16px/1.5 Arial,sans-serif}
 header{border-top:5px solid #ca2036;box-shadow:0 1px 5px #14294a22}
-nav,main,footer{width:min(1080px,91%);margin:auto}
-nav,form,.row,footer,.heading{display:flex;align-items:center;justify-content:space-between}
-nav{height:78px}
-.logo{font:bold italic 35px Arial;letter-spacing:-3px}
-.logo span{color:#cb1932}
+nav,footer,.row,.summary{display:flex;align-items:center;justify-content:space-between}
+nav,footer{width:min(1100px,92%);margin:auto;padding:16px 0}
+.logo{font:italic 900 34px Arial;letter-spacing:-3px}
+.logo span{color:#c51c36}
 .logo small{font:700 11px Arial;letter-spacing:1px;margin-left:10px}
-input,button{font:inherit;border:1px solid #bac5d2;padding:10px 14px;background:white;color:inherit}
-input{width:205px;border-radius:5px 0 0 5px}
-button{cursor:pointer;font-weight:bold}
-form button{background:#bd1730;color:white;border:0;border-radius:0 5px 5px 0}
-form{position:relative}
-output{position:absolute;top:100%;right:0;font-size:13px;background:white;padding:0 6px;z-index:2}
-.heading{padding:30px 0 20px;border-bottom:1px solid #d6dde5}
-h1,h2,p,figure,dl,dd{margin:0}
-h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px}
-.badge{color:#166749;background:#e6f5ee;padding:6px 12px;border-radius:20px;font:bold 13px Arial}
-article{display:grid;grid-template-columns:42% 1fr;gap:5%;padding:28px 0}
-figure{background:#f1f4f8;border:1px solid #dee4ec;border-radius:8px;display:grid;place-items:center;padding:24px}
-figure button{background:none;border:0;padding:0;width:min(100%,302px);perspective:1200px}
-.faces{display:grid;transform-style:preserve-3d;transition:transform .6s}
-img{grid-area:1/1;width:100%;border-radius:4%;backface-visibility:hidden;box-shadow:0 6px 12px #11254530}
-img+img,[aria-pressed=true] .faces{transform:rotateY(180deg)}
-.action{display:inline-block;margin-top:18px;border:1px solid #bcc9da;background:white;border-radius:5px;padding:8px 18px;font-size:14px}
-small{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:bold;color:#b81d32}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:7px 0}
-.sub,dt,.note,footer{color:#51647b}
-h3{font-size:17px;border-bottom:2px solid #172e52;padding-bottom:9px;margin:26px 0 0}
-.row{border-bottom:1px solid #dce2e9;padding:12px 0;gap:12px;font-size:15px}
+button,input{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer;padding:0}
+form{display:flex;position:relative}
+input{width:195px;border:1px solid #bec7d3;padding:8px;border-radius:6px 0 0 6px}
+form button,.summary button{background:#123d78;color:white;font-weight:bold;padding:10px 18px;border-radius:0 6px 6px 0}
+output{position:absolute;top:100%;right:0;font-size:13px;background:white}
+main{width:min(790px,92%);margin:auto}
+article{text-align:center;padding:32px 0}
+.kicker,small{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:bold;color:#ae1931}
+h1{font-size:clamp(20px,3vw,29px);line-height:1.18;letter-spacing:-.6px;text-transform:uppercase;margin:10px auto 23px;text-wrap:balance}
+figure{margin:0 auto;max-width:704px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,24px)}
+.photos button{cursor:zoom-in;position:relative}
+.photos button:after{content:"⤢";position:absolute;bottom:9px;right:9px;background:#fff;border-radius:50%;width:30px;line-height:30px;font-size:21px}
+img{display:block;width:100%;border-radius:7px}
+figcaption,.note,footer{font-size:14px;color:#51647b}
+figcaption{margin:12px 0 22px}
+.summary{background:#f1f5fa;padding:18px 24px;text-align:left;border-radius:8px}
+.summary b{display:block;font-size:21px}
+.summary button{border-radius:6px}
+h2{font-size:23px;margin:26px 0 12px}
+dl{margin:0;border-top:2px solid #17335d}
+.row{border-bottom:1px solid #dfe4ec;padding:13px 0;gap:12px}
 dd{font-weight:bold;text-align:right}
-.note{font-size:14px;margin-top:16px}
-section{padding:28px;background:#f4f6fa;border-left:4px solid #bd1730}
-section p{max-width:760px;margin:16px 0}
+section{padding:26px;background:#f4f6fa;border-left:4px solid #bd1730;margin:30px auto}
+section h2{margin-top:8px}
 blockquote{margin:16px 0 0;font-style:italic}
-footer{padding:30px 0;font-size:13px}
-@media(max-width:720px){
-nav{height:auto;flex-wrap:wrap;gap:8px;padding:10px 0 15px}
-form{width:100%}input{flex:1;min-width:0;width:0}
-.heading{padding:22px 0 14px}.badge{font-size:11px;padding:6px 8px}
-article{display:flex;flex-direction:column;gap:22px;padding:16px 0}
-figure{padding:16px}figure button{width:min(78%,280px)}
-.row{font-size:14px}section{padding:20px}}
-@media(prefers-reduced-motion:reduce){.faces{transition:none}}
+dialog{padding:0;border:none;background:transparent;color:white;max-width:100%;max-height:100dvh}
+dialog::backdrop{background:#061223f5}
+dialog img{max-height:78dvh;object-fit:contain}
+.tools{display:flex;justify-content:space-evenly;gap:16px;padding:14px}
+.tools a{color:white}
+@media(max-width:620px){
+nav{flex-wrap:wrap;gap:8px;padding:8px 0 14px}
+form{width:100%}input{flex:1;min-width:0}
+article{padding:24px 0 0}h1{margin-bottom:16px}
+.summary{padding:14px}.summary b{font-size:17px}
+.row,figcaption{font-size:13px}section{padding:16px}
+}
 </style>
 <header><nav>
 <div class="logo">W<span>D</span>B<small>Collection</small></div>
 <form><input aria-label="Certificaatnummer" placeholder="Certificaatnummer" required><button>Zoeken</button><output aria-live="polite"></output></form>
 </nav></header>
 <main>
-<div class="heading" id="cert"><h1>Certificaat #001</h1><span class="badge">✓ WDB-register</span></div>
-<article>
+<article id="cert">
+<div class="kicker">WDB-certificaat #001</div>
+<h1>2026 WDB Family Collection<br>Familie Jhakrie EX<br>Secret Rare – Gold Holo</h1>
 <figure>
-<button type="button" aria-pressed="false" aria-label="Achterkant tonen" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
-<span class="faces">
-<img src="voor.png" alt="Familie Jhakrie EX met Annelies, Vijin, Mason en Rylee">
-<img src="achter.png" alt="Goudkleurige achterkant">
-</span>
-<span class="action">↻ &nbsp; Kaart omdraaien</span>
-</button>
+<div class="photos">
+<button onclick="showSide(0)"><img src="houder-voor.jpg" width="2048" style="height:auto" alt="Vergroot de voorkant van Familie Jhakrie EX in de houder"></button>
+<button onclick="showSide(1)"><img src="houder-achter.jpg" alt="Vergroot de gouden achterkant met QR-code"></button>
+</div>
+<figcaption>Digitale impressie van de houder · Tik om te vergroten</figcaption>
 </figure>
-<div>
-<small>2026 WDB Family Collection</small>
-<h2>Familie Jhakrie EX</h2>
-<p class="sub">Secret Rare – Gold Holo</p>
-<h3>Kaartgegevens</h3>
+<div class="summary"><div>Unieke uitgave<b>001 / 001</b></div><button onclick="showSide(0,true)">Bekijk losse kaart</button></div>
+</article>
+<dialog aria-label="Kaartweergave">
+<img id="large" alt="">
+<div class="tools"><button id="flip">↻ Omdraaien</button><a id="full" target="_blank" rel="noopener">Volledig formaat</a><button onclick="viewer.close()">Sluiten</button></div>
+</dialog>
+<h2>Kaartgegevens</h2>
 <dl>
 <div class="row"><dt>Certificaatnummer</dt><dd>001</dd></div>
+<div class="row"><dt>Jaar</dt><dd>2026</dd></div>
+<div class="row"><dt>Collectie</dt><dd>WDB Family Collection</dd></div>
+<div class="row"><dt>Kaart</dt><dd>Familie Jhakrie EX</dd></div>
+<div class="row"><dt>Variant</dt><dd>Secret Rare – Gold Holo</dd></div>
+<div class="row"><dt>QR-code op achterkant</dt><dd>Ja</dd></div>
 <div class="row"><dt>Kaartnummer</dt><dd>001/001</dd></div>
 <div class="row"><dt>Uitgiftedatum</dt><dd>25 december 2026</dd></div>
 <div class="row"><dt>Taal</dt><dd>Nederlands</dd></div>
@@ -81,8 +89,7 @@ figure{padding:16px}figure button{width:min(78%,280px)}
 <div class="row"><dt>Beoordeling</dt><dd>Niet beoordeeld</dd></div>
 </dl>
 <p class="note">Persoonlijke WDB-uitgave. Dit certificaat is uitgegeven door WDB Collection en staat los van PSA.</p>
-</div>
-</article>
+
 <section>
 <small>Kerst 2026 · Voor jullie vieren</small>
 <h2>Lieve Annelies, Vijin, Mason en Rylee,</h2>
@@ -95,6 +102,17 @@ figure{padding:16px}figure button{width:min(78%,280px)}
 </main>
 <footer>WDB Collection <span>001 / 001</span></footer>
 <script>
+const viewer=document.querySelector('dialog');
+const large=document.querySelector('#large');
+function showSide(side, loose=false){
+  const name=side?'achter':'voor';
+  large.src=loose?name+'.png':'houder-'+name+'.jpg';
+  large.alt=side?'Achterkant':'Voorkant';
+  document.querySelector('#full').href=large.src;
+  document.querySelector('#flip').onclick=()=>showSide(1-side,loose);
+  if(!viewer.open) viewer.showModal();
+}
+
 const form = document.querySelector('form');
 const statusText = form.querySelector('output');
 form.oninput = () => statusText.textContent = '';
@@ -103,7 +121,7 @@ form.onsubmit = event => {
   const found = /^#?0{0,2}1$/.test(form.querySelector('input').value.trim());
   statusText.textContent = found ? 'Certificaat #001 gevonden' : 'Onbekend WDB-certificaat';
   if (found) {
-    document.querySelector('figure button').setAttribute('aria-pressed','false');
+
     document.querySelector('#cert').scrollIntoView();
   }
 };
