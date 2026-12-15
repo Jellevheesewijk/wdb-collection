@@ -17,7 +17,7 @@ figure{margin:auto;position:relative;width:82%;padding:12px;border:1px solid #ff
 figure{perspective:1200px}
 button{background:none;border:none;cursor:pointer;padding:0;display:block;width:100%}
 figure[hidden],button:disabled .action,.faces img[hidden]{display:none}article:has(figure[hidden]){display:block;max-width:680px;margin:auto}.faces{display:grid;transform-style:preserve-3d;transition:transform .65s ease}
-.faces img{grid-area:1/1;backface-visibility:hidden;aspect-ratio:921/1280;object-fit:contain}
+.faces img{grid-area:1/1;backface-visibility:hidden;aspect-ratio:1064/1478;object-fit:contain}
 .faces img+img,button[aria-pressed=true] .faces{transform:rotateY(180deg)}
 .action{display:block;padding:13px 0 2px}
 button:hover .action{color:white}
@@ -49,7 +49,7 @@ figure{width:min(78%,340px)}article>div{width:100%}h1{font-size:clamp(38px,10vw,
 <article>
 <figure hidden>
 <button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
-<span class="faces"><img src="voor.jpg" onload="this.closest('figure').hidden=false" alt="Familie Jhakrie EX met Annelies, Vijin, Mason en Rylee"><img src="achter.jpg" onerror="this.hidden=true;this.closest('button').disabled=true" alt="Goudkleurige achterkant"></span>
+<span class="faces"><img src="voor.png" onload="this.closest('figure').hidden=false" alt="Familie Jhakrie EX met Annelies, Vijin, Mason en Rylee"><img src="achter.png" onerror="this.hidden=true;this.closest('button').disabled=true" alt="Goudkleurige achterkant"></span>
 <span class="action">↻ &nbsp; Kaart omdraaien</span>
 </button>
 </figure>
