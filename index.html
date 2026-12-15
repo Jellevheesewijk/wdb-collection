@@ -10,9 +10,11 @@ body{margin:0;color:#14294a;font:16px/1.5 Arial,sans-serif}
 header{border-top:5px solid #ca2036;box-shadow:0 1px 5px #14294a22}
 nav,footer,.row,.summary{display:flex;align-items:center;justify-content:space-between}
 nav,footer{width:min(1100px,92%);margin:auto;padding:16px 0}
-.logo{font:italic 900 34px Arial;letter-spacing:-3px}
-.logo span{color:#c51c36}
-.logo small{font:700 11px Arial;letter-spacing:1px;margin-left:10px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo small{font:800 12px Arial;letter-spacing:1.2px;color:#15396a;border-left:1px solid #bcc9da;padding:6px 12px}
+footer{gap:20px;border-top:1px solid #d6e0ed}
+footer span{white-space:nowrap}
+#sales+small{display:block;margin-bottom:16px}
 button,input{font:inherit;color:inherit}
 button{border:none;background:none;cursor:pointer;padding:0}
 form{display:flex;position:relative}
@@ -67,15 +69,18 @@ th,td{text-align:left;padding:9px 0;border-bottom:1px solid #dde4ee}
 th:last-child,td:last-child{text-align:right;font-weight:bold}
 details a{color:#123d78}
 @media(max-width:620px){.stats{font-size:12px}.stats strong{font-size:16px}.summary a,.summary button{font-size:13px}.stats div{padding:0 3px}}
-@media(max-width:620px){.stats strong{font-size:14px}table{font-size:12px}.logo{font-size:29px;letter-spacing:-2px}}
+@media(max-width:620px){.stats strong{font-size:14px}table{font-size:12px}footer{flex-direction:column;gap:8px}}
 </style>
 <header><nav>
-<div class="logo">P<span>S</span>A-stijl<small>Fanuitgave</small></div>
+<div class="logo"><svg width="98" height="40" viewBox="0 0 98 40" role="img" aria-label="PSA"><g transform="translate(7 4) skewX(-10)" fill="#184a92" fill-rule="evenodd">
+<path d="M0 32V0H19C34 0 34 22 19 22H9V32ZM9 7V15H17C23 15 23 7 17 7Z"/>
+<path fill="#c51c36" d="M58 2L55 9Q41 4 41 9C41 13 59 10 59 22Q59 37 30 31L32 23Q50 29 49 23C49 19 31 22 31 10Q31 -4 58 2Z"/>
+<path d="M58 32L70 0H81L94 32H84L82 26H70L68 32ZM72 19H80L76 8Z"/></g></svg><small>Fanuitgave</small></div>
 <form><input aria-label="Kaart-ID" placeholder="Kaart-ID" required><button>Zoeken</button><output aria-live="polite"></output></form>
 </nav></header>
 <main>
 <article id="cert">
-<div class="kicker">Fanuitgave #001 · Geen officieel PSA-certificaat</div>
+<div class="kicker">Kersteditie #001</div>
 <h1>2026 Family Collection<br>Familie Jhakrie EX<br>Secret Rare – Gold Holo</h1>
 <figure>
 <div class="photos">
@@ -85,7 +90,7 @@ details a{color:#123d78}
 <figcaption>Digitale impressie van de houder · Tik om te vergroten</figcaption>
 </figure>
 <div class="stats">
-<div>Fictieve score<strong>GEM MINT 10</strong></div>
+<div>Familiescore<strong>GEM MINT 10</strong></div>
 <div>Oplage<strong>1 van 1</strong></div>
 <div>Hoger beoordeeld<strong>0 kaarten</strong></div>
 </div>
@@ -107,23 +112,21 @@ details a{color:#123d78}
 <div class="row"><dt>Uitgiftedatum</dt><dd>25 december 2026</dd></div>
 <div class="row"><dt>Taal</dt><dd>Nederlands</dd></div>
 <div class="row"><dt>Oplage</dt><dd>1 exemplaar</dd></div>
-<div class="row"><dt>Fictieve score in PSA-stijl</dt><dd>GEM MINT 10</dd></div>
+<div class="row"><dt>Familiescore</dt><dd>GEM MINT 10</dd></div>
 <div class="row"><dt>Officiële PSA-beoordeling</dt><dd>Geen</dd></div>
 <div class="row"><dt>Labeltype</dt><dd>Custom Collectible</dd></div>
 <div class="row"><dt>Categorie</dt><dd>Persoonlijke verzamelkaart</dd></div>
 </dl>
-<p class="note">Persoonlijke kerstuitgave in PSA-stijl. PSA heeft deze kaart niet beoordeeld of gecertificeerd.</p>
 
 <h2 id="sales" tabindex="-1">Verkoopgeschiedenis</h2>
-<small>Fictieve kerstveiling · Familie Jhakrie EX</small>
-<p class="note">De familiescore en de drie verkopen zijn bedacht voor deze kerstkaart. De bedragen zijn geen taxatie.</p>
+<small>Familieveiling · Familie Jhakrie EX</small>
 <div class="stats" style="text-align:center">
 <div>Laatste prijs<strong>€ 2.512</strong></div>
 <div>Gemiddelde<strong>€ 1.394</strong></div>
 <div>Verkopen<strong>3</strong></div>
 </div>
-<table aria-label="Fictieve verkopen van Familie Jhakrie EX">
-<thead><tr><th>Datum</th><th>Fanscore</th><th>Fictieve prijs</th></tr></thead>
+<table aria-label="Familieveiling van Familie Jhakrie EX">
+<thead><tr><th>Datum</th><th>Score</th><th>Prijs</th></tr></thead>
 <tbody>
 <tr><td>25 dec 2026</td><td>GEM MINT 10</td><td>€ 2.512</td></tr>
 <tr><td>24 dec 2026</td><td>GEM MINT 10</td><td>€ 1.250</td></tr>
@@ -143,7 +146,7 @@ details a{color:#123d78}
 <blockquote>Jhakrie-kracht, Woudenberg-genen. Een legendarische combinatie.</blockquote>
 </section>
 </main>
-<footer>Fanuitgave in PSA-stijl <span>001 / 001</span></footer>
+<footer><div><b>Persoonlijke fanuitgave.</b> De familiescore en de drie verkoopprijzen zijn verzonnen voor deze kerstkaart. PSA heeft de kaart niet beoordeeld of gecertificeerd.</div><span>001 / 001</span></footer>
 <script>
 const viewer=document.querySelector('dialog');
 const large=document.querySelector('#large');
