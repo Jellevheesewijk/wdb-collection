@@ -13,13 +13,22 @@ header{height:88px;border-bottom:1px solid var(--line)}
 small,header,footer,dt,button{font:600 11px/1.6 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 strong{font:bold 30px Georgia;letter-spacing:-.06em;color:white;vertical-align:middle;margin-right:10px}
 article{display:grid;grid-template-columns:46% 1fr;gap:8%;align-items:center;padding:64px 0;animation:enter .8s ease-out}
-figure{margin:auto;position:relative;width:82%;padding:12px;border:1px solid #ffffff50;border-radius:20px;background:linear-gradient(130deg,#ffffff22,transparent 52%,#ffffff12);box-shadow:0 24px 60px #0006}
-figure{perspective:1200px}
-button{background:none;border:none;cursor:pointer;padding:0;display:block;width:100%}
-figure[hidden],button:disabled .action,.faces img[hidden]{display:none}article:has(figure[hidden]){display:block;max-width:680px;margin:auto}.faces{display:grid;transform-style:preserve-3d;transition:transform .65s ease}
-.faces img{grid-area:1/1;backface-visibility:hidden;aspect-ratio:1064/1478;object-fit:contain}
-.faces img+img,button[aria-pressed=true] .faces{transform:rotateY(180deg)}
-.action{display:block;padding:13px 0 2px}
+figure{margin:auto;width:min(86%,380px)}
+button{background:none;border:none;cursor:pointer;padding:0;display:block;width:100%;perspective:1600px;touch-action:manipulation}
+.faces{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.1,.2,1)}
+.slab{
+ grid-area:1/1;position:relative;padding:4.6% 4.8% 6%;
+ -webkit-backface-visibility:hidden;backface-visibility:hidden;
+ border:1px solid #e6fcffbc;border-radius:4% / 2.4%;
+ background:linear-gradient(125deg,#dff7ff80,#91b6bf38 23%,#def8ff52 57%,#6a96a538 85%,#d1efff80);
+ box-shadow:inset 0 0 0 2px #fff5,inset 0 0 0 4px #142b3844,inset 0 0 10px 4px #cff4ff66,0 4px 0 #70909a,0 5px 1px #e1fbff99,0 24px 40px #0007
+}
+.slab:after{content:"";position:absolute;inset:1.55% 2.6%;border-radius:2% / 1.2%;box-shadow:0 0 0 1px #fff7,0 0 0 3px #10273655,inset 0 0 4px #fff9;background:linear-gradient(116deg,#ffffff16,transparent 30%,transparent 65%,#ffffff0d 67%,transparent 80%)}
+.label,.card{box-shadow:0 0 0 2px #10253399,0 1px 0 3px #fff9,0 0 0 5px #fff2}
+.slab .label{aspect-ratio:1465/472;border-radius:3px;margin-bottom:6%}
+.slab .card{aspect-ratio:1064/1478;width:97%;margin:auto;border-radius:4% / 3%}
+.slab+.slab,button[aria-pressed=true] .faces{transform:rotateY(180deg)}
+.action{display:block;padding:23px 0 2px}
 button:hover .action{color:white}
 button:focus-visible{outline:2px solid var(--gold)}
 .note{color:#b6c4ca;font-size:14px;margin:12px 0}
@@ -41,15 +50,24 @@ footer{padding:32px 0}
 @media(max-width:720px){
 header{height:70px}header,footer,dt{font-size:9px}strong{font-size:24px}
 article{display:flex;flex-direction:column;gap:32px;padding:32px 0}
-figure{width:min(78%,340px)}article>div{width:100%}h1{font-size:clamp(38px,10vw,58px);margin:12px 0}dl{margin-top:24px}dd{font-size:14px}section{padding:36px 6%}}
+figure{width:min(91%,340px)}article>div{width:100%}h1{font-size:clamp(38px,10vw,58px);margin:12px 0}dl{margin-top:24px}dd{font-size:14px}section{padding:36px 6%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header><span><strong>WDB</strong> Collection</span><span>Kerst 2026</span></header>
 <main>
 <article>
-<figure hidden>
-<button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
-<span class="faces"><img src="voor.png" onload="this.closest('figure').hidden=false" alt="Familie Jhakrie EX met Annelies, Vijin, Mason en Rylee"><img src="achter.png" onerror="this.hidden=true;this.closest('button').disabled=true" alt="Goudkleurige achterkant"></span>
+<figure>
+<button aria-label="Achterkant van de kaart tonen" type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">
+<span class="faces">
+<span class="slab">
+<img class="label" src="labels/voor.png" alt="WDB Family Collection 2026, #001, 1/1">
+<img class="card" src="voor.png" alt="Familie Jhakrie EX met Annelies, Vijin, Mason en Rylee">
+</span>
+<span class="slab">
+<img class="label" src="labels/achter.png" alt="QR-code van de WDB-collectie. Niet beoordeeld door PSA.">
+<img class="card" src="achter.png" alt="Goudkleurige achterkant">
+</span>
+</span>
 <span class="action">↻ &nbsp; Kaart omdraaien</span>
 </button>
 </figure>
